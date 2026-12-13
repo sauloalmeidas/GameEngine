@@ -1,0 +1,30 @@
+function player() {
+
+    // Propriedades fisicas
+    movement {
+        speed = 5
+        jump = 12
+        gravity = 0.6
+    }
+
+    // Sistema de vida
+    life {
+        maxLife = 100
+        initialLife = 100
+        // currentLife sera mantido pelo runtime quando houver execucao de jogo.
+    }
+
+    // Colisao do personagem
+    collision {
+        enabled = true
+        type = "solid"
+    }
+
+    // Controles nativos da Engine
+    controls {
+        left = "A"
+        right = "D"
+        jump = "Backspace"
+    }
+
+}

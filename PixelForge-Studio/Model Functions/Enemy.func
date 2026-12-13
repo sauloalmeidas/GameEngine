@@ -1,0 +1,49 @@
+function enemy() {
+
+    // Velocidade de movimentacao
+    movement {
+        speed = 2
+    }
+
+    // Distancia para detectar o Player
+    detection {
+        target = "player"
+        distance = 3
+        unit = "blocks"
+    }
+
+    // Distancia para abandonar a perseguicao
+    abandonment {
+        distance = 7
+        unit = "blocks"
+    }
+
+    // Dano causado ao Player
+    damage {
+        value = 10
+    }
+
+    // Patrulhamento e perseguicao
+    behavior {
+        mode = "patrol_and_chase"
+
+        patrol {
+            enabled = true
+            leftBlocks = 3
+            rightBlocks = 3
+        }
+
+        chase {
+            enabled = true
+        }
+
+        returnToPatrol = true
+    }
+
+    // Colisao do inimigo
+    collision {
+        enabled = true
+        type = "solid"
+    }
+
+}

@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#11151d" />
+  <title>PixelForge Studio — 2D Game Workspace</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app-shell">
+    <header class="app-topbar">
+      <div class="brand-lockup">
+        <div class="brand-mark"><span></span><span></span><span></span><span></span></div>
+        <div><strong>PIXELFORGE</strong><small>2D GAME STUDIO</small></div>
+      </div>
+      <div class="topbar-center" id="topbar-context">PROJECT MANAGER</div>
+      <div class="topbar-right"><span class="status-dot"></span><span>LOCAL WORKSPACE</span></div>
+    </header>
+
+    <main id="manager-view" class="manager-view">
+      <section class="manager-heading">
+        <div>
+          <div class="eyebrow">WORKSPACE / PROJECTS</div>
+          <h1>Seus projetos</h1>
+          <p>Crie, organize e continue desenvolvendo seus jogos 2D.</p>
+        </div>
+        <div class="manager-actions">
+          <button class="button button-quiet" id="import-project-btn">↥ Importar projeto</button>
+          <button class="button button-primary" id="new-project-btn"><span class="plus">＋</span> Add New Game</button>
+          <input type="file" id="import-project-input" accept=".json,application/json" hidden />
+        </div>
+      </section>
+      <section class="project-section">
+        <div class="section-heading"><div><h2>Recentes</h2><span id="project-count">0 projetos</span></div><span class="subtle-label">ARMAZENADOS NESTE DISPOSITIVO</span></div>
+        <div id="project-grid" class="project-grid"></div>
+        <div id="empty-projects" class="empty-projects">
+          <div class="empty-icon">▧</div>
+          <h3>Seu próximo jogo começa aqui</h3>
+          <p>Crie um projeto para abrir o Studio e começar a desenhar seu mundo.</p>
+          <button class="button button-primary" id="empty-create-btn">＋ Criar primeiro projeto</button>
+        </div>
+      </section>
+      <footer class="manager-footer"><span>PIXELFORGE STUDIO <b>•</b> MVP 0.5.0</span><span>Seus projetos ficam salvos localmente no navegador.</span></footer>
+    </main>
+
+    <main id="studio-view" class="studio-view hidden">
+      <div class="studio-toolbar">
+        <button class="icon-button back-button" id="back-to-manager" title="Voltar aos projetos">←</button>
+        <div class="studio-project-title"><span class="crumb">PROJECT</span><strong id="studio-project-name">MyGame</strong><span class="save-indicator" id="save-indicator"><i></i> Salvo</span></div>
+        <div class="toolbar-spacer"></div>
+        <button class="button button-quiet button-small" id="map-settings-btn">▦ Configurar mapa</button>
+        <button class="button button-primary button-small" id="play-game-btn" title="Executar jogo">▶ Play</button>
+        <button class="button button-quiet button-small" id="export-current-btn">↧ Exportar</button>
+        <button class="button button-primary button-small" id="save-project-btn">Salvar projeto</button>
+      </div>
+
+      <div class="studio-workspace">
+        <aside class="left-panel panel">
+          <div class="panel-heading"><div><span class="panel-kicker">ASSETS</span><h2>Models</h2></div><button class="square-button" id="add-model-btn" title="Criar Model">＋</button></div>
+          <div class="panel-subheading"><span>RECURSOS DO PROJETO</span><span id="model-count">0</span></div>
+          <div id="models-list" class="models-list"></div>
+          <div class="panel-divider"></div>
+          <div class="panel-heading hierarchy-heading"><div><span class="panel-kicker">SCENE</span><h2>Hierarchy</h2></div><span class="count-pill" id="instance-count">0</span></div>
+          <div id="hierarchy-list" class="hierarchy-list"></div>
+        </aside>
+
+        <div class="panel-resize-handle resize-left" data-resize="left" title="Redimensionar painel"></div>
+        <section class="viewport-panel panel">
+          <div class="viewport-toolbar">
+            <div class="viewport-tools"><span class="tool-label">VIEWPORT</span><span class="tool-separator"></span><button class="view-tool active" id="select-tool-btn" title="Selecionar">↖</button><button class="view-tool" id="pan-tool-btn" title="Mover visualização">✥</button><button class="view-tool active" id="grid-toggle-btn" title="Alternar grade">▦</button></div>
+            <div class="viewport-meta"><span id="viewport-zoom-label">100%</span><input class="zoom-slider" id="viewport-zoom-slider" type="range" min="1" max="250" step="1" value="100" aria-label="Nível de zoom"/><button class="tiny-tool" id="zoom-out-btn" title="Diminuir zoom">−</button><button class="tiny-tool" id="zoom-in-btn" title="Aumentar zoom">＋</button><button class="tiny-tool" id="fit-map-btn" title="Enquadrar mapa inteiro">⌗</button></div>
+          </div>
+          <div class="viewport-stage" id="viewport-stage"><canvas id="scene-canvas" tabindex="0" aria-label="Viewport do cenário 2D"></canvas><div class="viewport-hint" id="viewport-hint">Arraste um Model para começar ou use “Adicionar à cena”.</div></div>
+          <div class="viewport-statusbar"><span><i class="status-dot"></i> SCENE: Level1</span><span id="cursor-position">X: 0&nbsp;&nbsp; Y: 0</span><span id="map-size-label">MAP 2400 × 640</span></div>
+        </section>
+
+        <div class="panel-resize-handle resize-right" data-resize="right" title="Redimensionar painel"></div>
+        <aside class="right-panel panel">
+          <div class="panel-heading"><div><span class="panel-kicker">PROPERTIES</span><h2>Inspector</h2></div><span class="inspector-icon">☷</span></div>
+          <div id="inspector-content" class="inspector-content"></div>
+        </aside>
+      </div>
+
+      <section class="file-explorer panel" id="file-explorer">
+        <div class="file-explorer-header"><div class="file-title"><span class="panel-kicker">PROJECT</span><h2>File Explorer</h2></div><div class="file-actions"><button class="button button-quiet button-xs" id="new-folder-btn">＋ Pasta</button><button class="button button-quiet button-xs" id="new-file-btn">＋ Arquivo</button><button class="button button-quiet button-xs" id="refresh-files-btn" title="Atualizar">↻</button></div></div>
+        <div class="file-explorer-body">
+          <div class="file-tree-wrap"><div class="tree-heading">ARQUIVOS</div><div id="file-tree" class="file-tree"></div></div>
+          <div class="file-main" id="file-main"><div class="file-main-toolbar"><div id="file-breadcrumb" class="file-breadcrumb">MyGame /</div><span id="file-main-hint">Clique duas vezes em um arquivo para abrir.</span></div><div id="file-list" class="file-list"></div></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <main id="game-view" class="game-view hidden" aria-label="Jogo em execução">
+    <canvas id="game-canvas" aria-label="Tela do jogo"></canvas>
+    <div class="game-overlay-top">
+      <div class="game-hud">
+        <div class="game-hud-label">PLAYER LIFE</div>
+        <div class="game-life-row"><div class="game-life-track"><span id="game-life-fill"></span></div><strong id="game-life-text">100 / 100</strong></div>
+        <div class="game-controls-hint">A / D movimentar <span>•</span> Backspace pular</div>
+      </div>
+      <button class="button game-exit-button" id="game-quit-btn">■ Encerrar jogo</button>
+    </div>
+    <section id="game-popup" class="game-popup hidden" role="dialog" aria-modal="true" aria-labelledby="game-popup-title">
+      <div class="game-popup-card">
+        <div class="game-popup-eyebrow" id="game-popup-eyebrow">PIXELFORGE</div>
+        <h2 id="game-popup-title">Você venceu!</h2>
+        <p id="game-popup-message">Parabéns! Você concluiu a fase.</p>
+        <button class="button button-primary" id="game-popup-end">Voltar ao Studio</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal-host"></div>
+  <div id="context-menu" class="context-menu hidden"></div>
+  <div id="toast-host" class="toast-host"></div>
+  <script type="module" src="./src/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+function finishGame() {
+
+    // Evento que inicia a conclusao da fase
+    trigger {
+        event = "player_collision"
+    }
+
+    // Acao executada ao reconhecer o evento
+    action {
+        type = "show_popup"
+    }
+
+    // Conteudo do pop-up de vitoria
+    popup {
+        title = "Você venceu!"
+        message = "Parabéns! Você concluiu a fase."
+    }
+
+}

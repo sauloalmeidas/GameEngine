@@ -1,0 +1,20 @@
+function objectCollision() {
+
+    collision {
+        enabled = true
+        type = "solid"
+
+        collisionWith {
+            player = true
+            enemy = true
+        }
+
+        sides {
+            top = true
+            bottom = true
+            left = true
+            right = true
+        }
+    }
+
+}
